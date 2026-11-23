@@ -6,19 +6,16 @@ public class PlayerMovement : MonoBehaviour
     public float jumpSpeed = 7f;
 
     private Rigidbody2D rb;
-    private Animator anim;
     private ContactPoint2D[] contacts = new ContactPoint2D[10];
 
     private bool facingRight = true;
-    private string currentAnim = "";
 
-    void Start()
+    public void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        anim = GetComponent<Animator>();
     }
 
-    void Update()
+    public void Update()
     {
         // Left/right movement
         float xAxis = Input.GetAxisRaw("Horizontal");
@@ -30,27 +27,11 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocityX, jumpSpeed);
         }
 
-        // Remember which way we're facing (stays the same when you stop)
-        if (xAxis > 0) facingRight = true;
-        else if (xAxis < 0) facingRight = false;
-
-        // Pick the animation: "Run" or "Idle" + "Right" or "Left"
-        string action = (xAxis != 0) ? "Run" : "Idle";
-        string direction = facingRight ? "Right" : "Left";
-        PlayAnim(action + direction); // e.g. "RunLeft", "IdleRight"
-    }
-
-    // Only switches animation when it changes, so it doesn't restart every frame
-    void PlayAnim(string animName)
-    {
-        if (animName == currentAnim) return;
-        anim.Play(animName);
-        currentAnim = animName;
     }
 
     // Grounded = touching something whose surface is underneath us
     // (works for floors and platforms, ignores walls and ceilings)
-    bool IsGrounded()
+    public bool IsGrounded()
     {
         int count = rb.GetContacts(contacts);
         for (int i = 0; i < count; i++)
@@ -58,5 +39,23 @@ public class PlayerMovement : MonoBehaviour
             if (contacts[i].normal.y > 0.5f) return true;
         }
         return false;
+    }
+
+    public float GetXAxis()
+    {
+        return Input.GetAxisRaw("Horizontal");
+    }
+
+    public float GetYVelocity()
+    {
+        return rb.linearVelocity.y;
+    }
+
+    public bool IsFacingRight()
+    {
+        // Remember which way we're facing (stays the same when you stop)
+        if (GetXAxis() > 0) facingRight = true;
+        else if (GetXAxis() < 0) facingRight = false;
+        return facingRight;
     }
 }
