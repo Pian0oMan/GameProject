@@ -7,13 +7,14 @@
  * 
  * **************************************/
 
+// using System.Numerics;
 using UnityEngine;
 
 public class SlimeMovement : MonoBehaviour
 {
     [Header("Patrol Settings")]
-    public float patrolDistance = 3f;
-    public float speed = 2f;
+    public float patrolDistance = 1f;
+    public float speed = 0.2f;
 
     [Tooltip("Use (1,0,0) for left/right or (0,1,0) for up/down.")]
     public Vector3 patrolAxis = Vector3.right;
@@ -22,9 +23,13 @@ public class SlimeMovement : MonoBehaviour
     private Vector3 targetPosition;
     private bool movingForward = true;
 
+    private Rigidbody2D rb;
+
     private void Start()
     {
+        rb = GetComponent<Rigidbody2D>();
         startPosition = transform.position;
+
         patrolAxis = patrolAxis.normalized;
 
         SetTarget();
@@ -60,6 +65,7 @@ public class SlimeMovement : MonoBehaviour
             movingForward = !movingForward;
             SetTarget();
         }
+
     }
 
     private void SetTarget(){
@@ -70,11 +76,12 @@ public class SlimeMovement : MonoBehaviour
     [Header("Player Detection")]
 
     public Transform player;
-    public float detectionRange = 5f;
-    public float chaseRange = 8f;
-    public float chaseSpeed = 4f;
+    public float detectionRange = 3f;
+    public float chaseRange = 5f;
+    public float chaseSpeed = 0f;
     public LayerMask obstacleLayer;
     private bool chasing = false;
+
     private bool CanSeePlayer(){
         if (player == null)
             return false;
@@ -89,5 +96,12 @@ public class SlimeMovement : MonoBehaviour
         RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, 
                                                    distance, obstacleLayer);
         return hit.collider == null;
+    }
+
+    public float GetDirection()
+    {
+        Vector3 moveDir = rb.linearVelocity.normalized;
+        float direction = Vector3.Dot(transform.forward, moveDir);
+        return direction;
     }
 }

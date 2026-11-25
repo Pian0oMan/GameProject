@@ -32,7 +32,7 @@ public class PlayerAnimation : MonoBehaviour
         }
         //direction is always checked by default every update
         string direction = playerMovement.IsFacingRight() ? "Right" : "Left";
-        print("Action: " + action + " Direction: " + direction);
+        
         PlayAnim(action + direction);
     }
 

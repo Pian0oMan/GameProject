@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float moveSpeed = 5f;
-    public float jumpSpeed = 7f;
+    public float moveSpeed = 1f;
+    public float jumpSpeed = 3f;
 
     private Rigidbody2D rb;
     private ContactPoint2D[] contacts = new ContactPoint2D[10];
