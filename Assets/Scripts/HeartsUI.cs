@@ -28,13 +28,13 @@ public class HeartsUI : MonoBehaviour
         // i is 0, then 1, then 2, then 3, then 4
         
             if (heartHealth >= 2)
-                {hearts[0].sprite = fullHeart;}
+                {hearts[i].sprite = fullHeart;}
         
             else if (heartHealth == 1)
-                {hearts[0].sprite = halfHeart;}
+                {hearts[i].sprite = halfHeart;}
         
             else 
-                {hearts[0].sprite = emptyHeart;}
+                {hearts[i].sprite = emptyHeart;}
             }
         
     }

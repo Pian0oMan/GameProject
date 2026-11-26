@@ -9,6 +9,14 @@ public class PlayerMovement : MonoBehaviour
     private ContactPoint2D[] contacts = new ContactPoint2D[10];
 
     private bool facingRight = true;
+    private float knockbackTimer = 0f;
+
+    // Called by PlayerHealth when hit: launch the player and take away control briefly
+    public void Knockback(Vector2 velocity, float duration)
+    {
+        rb.linearVelocity = velocity;
+        knockbackTimer = duration;
+    }
 
     public void Start()
     {
@@ -17,6 +25,13 @@ public class PlayerMovement : MonoBehaviour
 
     public void Update()
     {
+        // While being knocked back, ignore the keyboard so the knockback isn't cancelled
+        if (knockbackTimer > 0f)
+        {
+            knockbackTimer -= Time.deltaTime;
+            return;
+        }
+
         // Left/right movement
         float xAxis = Input.GetAxisRaw("Horizontal");
         rb.linearVelocity = new Vector2(xAxis * moveSpeed, rb.linearVelocityY);

@@ -50,7 +50,8 @@ public class SlimeDamage : MonoBehaviour
             return;
 
         // Damage player by half a heart
-        playerHealth.HitByEnemy();
+        // (pass our position so the player gets knocked away from us)
+        playerHealth.HitByEnemy(transform.position);
 
         nextAttackTime = Time.time + attackCooldown;
 
