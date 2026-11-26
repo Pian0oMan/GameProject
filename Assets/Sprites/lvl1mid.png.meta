@@ -11,6 +11,9 @@ TextureImporter:
   - first:
       213: -4497385174447135100
     second: lvl1mid_2
+  - first:
+      213: 5197623480912345611
+    second: lvl1mid_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -181,7 +184,29 @@ TextureImporter:
       spriteID: 48668f213041691c0800000000000000
       internalID: -4497385174447135100
       vertices: []
-      indices: 
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lvl1mid_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1080
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c1a02a35c90bdda6888ee9763552fb
+      internalID: 5197623480912345611
+      vertices: []
+      indices:
       edges: []
       weights: []
     outline: []
@@ -201,6 +226,7 @@ TextureImporter:
       lvl1mid_0: 7264010670673602393
       lvl1mid_1: -4094919781829277459
       lvl1mid_2: -4497385174447135100
+      lvl1mid_3: 5197623480912345611
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

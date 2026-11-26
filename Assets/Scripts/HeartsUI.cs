@@ -6,7 +6,6 @@
  * Each heart = 2 health (full = 2, half = 1, empty = 0).
  * Reads PlayerHealth.currentHealth and swaps the heart sprites.
  * **************************************/
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,19 +21,21 @@ public class HeartsUI : MonoBehaviour
     void Update()
     {
         for (int i = 0; i < hearts.Length; i++)
-        {
+            {
+            
+            int heartHealth = playerhealth.currentHealth - (i * 2);
         // this runs once for each heart
         // i is 0, then 1, then 2, then 3, then 4
         
-        if (playerhealth.currentHealth >= 2)
-            {hearts[0].sprite = fullHeart;}
+            if (heartHealth >= 2)
+                {hearts[0].sprite = fullHeart;}
         
-        else if (playerhealth.currentHealth == 1)
-            {hearts[0].sprite = halfHeart;}
+            else if (heartHealth == 1)
+                {hearts[0].sprite = halfHeart;}
         
-        else 
-            {hearts[0].sprite = emptyHeart;}
-        }
+            else 
+                {hearts[0].sprite = emptyHeart;}
+            }
         
     }
 }

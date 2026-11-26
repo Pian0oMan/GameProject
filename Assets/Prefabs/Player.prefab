@@ -204,7 +204,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
-  jumpSpeed: 7
+  jumpSpeed: 4
 --- !u!114 &-5082227470095312796
 MonoBehaviour:
   m_ObjectHideFlags: 0

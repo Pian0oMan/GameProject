@@ -36,10 +36,11 @@ public class SlimeMovement : MonoBehaviour
     }
     private void Update(){
         if (player != null){
+            // Start chasing when the player comes within Detection Range
             if (!chasing && CanSeePlayer()){
                 chasing = true;
             }
-
+            // Keep chasing until the player gets farther than Chase Range
             if (chasing){
                 float distance = Vector2.Distance(transform.position, player.position);
 
@@ -77,8 +78,8 @@ public class SlimeMovement : MonoBehaviour
 
     public Transform player;
     public float detectionRange = 3f;
-    public float chaseRange = 5f;
-    public float chaseSpeed = 0f;
+    public float chaseRange = 4.3f;
+    public float chaseSpeed = 2.2f;
     public LayerMask obstacleLayer;
     private bool chasing = false;
 

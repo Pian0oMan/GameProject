@@ -15,7 +15,9 @@ public class SlimeDamage : MonoBehaviour
 
     private float nextAttackTime;
 
-    private void OnCollisionEnter(Collision collision)
+    // 2D games need the "2D" versions of collision functions.
+    // Stay (not Enter) = keeps hurting every attackCooldown seconds while touching.
+    private void OnCollisionStay2D(Collision2D collision)
     {
         // Find the player
         PlayerMovement player =

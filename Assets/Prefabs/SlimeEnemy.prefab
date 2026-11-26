@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 4610712393777819864}
   - component: {fileID: 7224007296423706809}
   - component: {fileID: 8491783992958185045}
+  - component: {fileID: 7673227935097588005}
+  - component: {fileID: 3683757082559535664}
   m_Layer: 0
   m_Name: SlimeEnemy
   m_TagString: Untagged
@@ -203,13 +205,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2541f8370d7e02746a113a32949eb662, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeMovement
-  patrolDistance: 3
+  patrolDistance: 1
   speed: 2
-  patrolAxis: {x: 1, y: 0, z: 0}
+  patrolAxis: {x: 1, y: 1, z: 0}
   player: {fileID: 0}
   detectionRange: 5
   chaseRange: 8
-  chaseSpeed: 4
+  chaseSpeed: 2.2
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 0
@@ -225,3 +227,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0850f8abbb9d4a1db6ce78589145b8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeAnimation
+--- !u!114 &7673227935097588005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 437218082192459006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bf65b8fc3646f48ad3d407de62806b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlimeHealth
+  health: 3
+--- !u!114 &3683757082559535664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 437218082192459006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd26a33cd8497a94280eeedec1e30221, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlimeDamage
+  attackCooldown: 1.6
