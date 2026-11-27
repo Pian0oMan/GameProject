@@ -6,8 +6,8 @@ public class CameraFollow : MonoBehaviour
     public float smoothSpeed = 5f;
     public Vector3 offset = new Vector3(0f, 1f, -10f);
 
-    [Tooltip("Optional: drag the Background here and the camera will never show past its edges")]
-    public SpriteRenderer levelBounds;
+    [Tooltip("Optional: drag the LevelBounds box here and the camera will never show past its edges")]
+    public BoxCollider2D levelBounds;
 
     private Camera cam;
 

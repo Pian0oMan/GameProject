@@ -22,7 +22,7 @@ public class PlayerHealth : MonoBehaviour
     [Tooltip("Seconds between white flashes while invincible")]
     public float flashInterval = 0.1f;
     [Tooltip("X = push away from the enemy, Y = pop upward")]
-    public Vector2 knockbackForce = new Vector2(3f, 2f);
+    public Vector2 knockbackForce = new Vector2(4f, 2f);
     [Tooltip("Seconds the player loses control while being knocked back")]
     public float knockbackTime = 0.2f;
 

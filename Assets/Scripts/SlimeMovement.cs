@@ -14,7 +14,7 @@ public class SlimeMovement : MonoBehaviour
 {
     [Header("Patrol Settings")]
     public float patrolDistance = 1f;
-    public float speed = 0.2f;
+    public float speed = 1.7f;
 
     [Tooltip("Use (1,0,0) for left/right or (0,1,0) for up/down.")]
     public Vector3 patrolAxis = Vector3.right;
