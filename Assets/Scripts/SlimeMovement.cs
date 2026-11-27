@@ -101,8 +101,7 @@ public class SlimeMovement : MonoBehaviour
 
     public float GetDirection()
     {
-        Vector3 moveDir = rb.linearVelocity.normalized;
-        float direction = Vector3.Dot(transform.forward, moveDir);
-        return direction;
+        Vector2 direction = (player.position - transform.position).normalized;
+        return direction.x;
     }
 }

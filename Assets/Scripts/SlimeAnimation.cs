@@ -24,13 +24,13 @@ public class SlimeAnimation : MonoBehaviour
 
         if (IsFacingRight())
         {
-            action = "slimeRight";
+            action = "SlimeRight";
         }
         else
         {
-            action = "slimeLeft";
+            action = "SlimeLeft";
         }
-        //print(action);
+        print(action);
         PlayAnim(action);
     }
 
