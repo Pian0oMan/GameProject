@@ -42,6 +42,12 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocityX, jumpSpeed);
         }
 
+        // When player presses s, they will start to fast fall is they are in the air
+        if (Input.GetKeyDown(KeyCode.S) && !IsGrounded())
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocityX, -jumpSpeed);
+        }
+
     }
 
     // Grounded = touching something whose surface is underneath us
