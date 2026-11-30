@@ -30,7 +30,7 @@ public class SlimeAnimation : MonoBehaviour
         {
             action = "SlimeLeft";
         }
-        print(action);
+       // print(action);
         PlayAnim(action);
     }
 

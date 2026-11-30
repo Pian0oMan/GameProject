@@ -22,8 +22,15 @@ public class SlimeMovement : MonoBehaviour
     private Vector3 startPosition;
     private Vector3 targetPosition;
     private bool movingForward = true;
+    private float knockbackTimer = 0f;
 
     private Rigidbody2D rb;
+    
+    public void Knockback(Vector2 velocity, float duration)
+    {
+        rb.linearVelocity = velocity;
+        knockbackTimer = duration;
+    }
 
     private void Start()
     {
@@ -35,6 +42,15 @@ public class SlimeMovement : MonoBehaviour
         SetTarget();
     }
     private void Update(){
+        if (knockbackTimer > 0f)
+        {
+            knockbackTimer -= Time.deltaTime;
+            if (knockbackTimer <= 0f)
+            {
+                rb.linearVelocity = new Vector2(0f, rb.linearVelocityY);
+            }
+            return;
+        }
         if (player != null){
             // Start chasing when the player comes within Detection Range
             if (!chasing && CanSeePlayer()){
