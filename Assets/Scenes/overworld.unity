@@ -1784,8 +1784,20 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1635310577301588929, guid: f9d1dcc4a5af54d46953a2605f270694, type: 3}
+      propertyPath: dashSpeed
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1635310577301588929, guid: f9d1dcc4a5af54d46953a2605f270694, type: 3}
       propertyPath: jumpSpeed
       value: 5.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1635310577301588929, guid: f9d1dcc4a5af54d46953a2605f270694, type: 3}
+      propertyPath: moveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1635310577301588929, guid: f9d1dcc4a5af54d46953a2605f270694, type: 3}
+      propertyPath: dashDuration
+      value: 0.15
       objectReference: {fileID: 0}
     - target: {fileID: 2589343977345330695, guid: f9d1dcc4a5af54d46953a2605f270694, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
