@@ -10,6 +10,7 @@ public class ParallaxLayer : MonoBehaviour
     [Range(-1f, 1f)]
     [Tooltip("0.9 = far background, 0.5 = midground, -0.2 = foreground in front of player")]
     public float parallaxFactor = 0.5f;
+    public bool loop = true;
 
     void Start()
     {
@@ -26,13 +27,17 @@ public class ParallaxLayer : MonoBehaviour
         lastCamPos = cam.position;
         float relativeDist = cam.position.x - transform.position.x;
         
-        if (relativeDist > spriteWidth)
+        if (loop )
         {
+           if (relativeDist > spriteWidth)
+            {
             transform.position += new Vector3(spriteWidth, 0f, 0f);
-        }
-        else if (relativeDist < -spriteWidth)
-        {
+            }
+            else if (relativeDist < -spriteWidth)
+            {
             transform.position -= new Vector3(spriteWidth, 0f, 0f);
+            }  
         }
+       
     }
 }

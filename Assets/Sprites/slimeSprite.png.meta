@@ -137,12 +137,12 @@ TextureImporter:
       name: slimeSprite_0
       rect:
         serializedVersion: 2
-        x: 28
-        y: 135
-        width: 39
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 29
+        y: 136
+        width: 37
+        height: 29
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +159,12 @@ TextureImporter:
       name: slimeSprite_1
       rect:
         serializedVersion: 2
-        x: 127
-        y: 135
-        width: 41
-        height: 37
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 129
+        y: 136
+        width: 38
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +181,12 @@ TextureImporter:
       name: slimeSprite_2
       rect:
         serializedVersion: 2
-        x: 226
-        y: 134
-        width: 43
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 227
+        y: 135
+        width: 41
+        height: 26
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +203,12 @@ TextureImporter:
       name: slimeSprite_3
       rect:
         serializedVersion: 2
-        x: 325
-        y: 135
-        width: 46
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 327
+        y: 136
+        width: 43
+        height: 19
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +225,12 @@ TextureImporter:
       name: slimeSprite_4
       rect:
         serializedVersion: 2
-        x: 29
-        y: 35
-        width: 46
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 30
+        y: 36
+        width: 43
+        height: 19
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: slimeSprite_5
       rect:
         serializedVersion: 2
-        x: 131
-        y: 34
-        width: 43
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 132
+        y: 35
+        width: 41
+        height: 26
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +269,12 @@ TextureImporter:
       name: slimeSprite_6
       rect:
         serializedVersion: 2
-        x: 232
-        y: 35
-        width: 41
-        height: 37
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 233
+        y: 36
+        width: 38
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +291,12 @@ TextureImporter:
       name: slimeSprite_7
       rect:
         serializedVersion: 2
-        x: 333
-        y: 35
-        width: 39
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 334
+        y: 36
+        width: 37
+        height: 29
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,7 +313,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: ed256168b00602145a1b953f7b1f7a64
     internalID: 0
     vertices: []
     indices: 
@@ -321,7 +321,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":1,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       slimeSprite_0: 3026393258638413016
       slimeSprite_1: 2965810149170302649
