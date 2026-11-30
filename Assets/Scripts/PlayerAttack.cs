@@ -8,6 +8,11 @@ public class PlayerAttack : MonoBehaviour
     public float attackCooldown = 0.4f;
     private float nextAttackTime;
 
+    [Header("Sound")]
+    public AudioClip slashSound;
+    [Range(0f,1f)] public float slashVolume = 0.7f;
+    AudioSource audioSource;
+
     public Sprite[] leftSlashes;
     public Sprite[] rightSlashes;
     public float slashDistance = 0.55f;
@@ -28,6 +33,7 @@ public class PlayerAttack : MonoBehaviour
     {
         playerMovement = GetComponent<PlayerMovement>();
         slash.enabled = false;
+        audioSource = GetComponent<AudioSource>();
         
     }
 
@@ -48,6 +54,8 @@ public class PlayerAttack : MonoBehaviour
                 slashAnimator.Play("SlashLeft", 0, 0f);
             }
             slash.enabled = true;
+            audioSource.pitch = Random.Range(0.9f, 1.1f);
+            audioSource.PlayOneShot(slashSound, slashVolume);
             CancelInvoke(nameof(HideSlash));
             Invoke(nameof(HideSlash), slashDuation);
 

@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
 
     private bool facingRight = true;
     private float knockbackTimer = 0f;
+    public AudioSource footsteps;
 
     [Header("Dash Settings")]
     [SerializeField] float dashSpeed = 5f;
@@ -56,6 +57,10 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector2(xAxis * moveSpeed, rb.linearVelocityY);
 
         moveDirection = new Vector2(xAxis, 0f).normalized;
+
+        bool walking = xAxis != 0 && IsGrounded();
+        if (walking && !footsteps.isPlaying) footsteps.Play();
+        else if (!walking && !footsteps.isPlaying) footsteps.Stop();
 
         // Only jump when standing on the ground (no infinite jumps)
         if (Input.GetKeyDown(KeyCode.Space) && IsGrounded())
