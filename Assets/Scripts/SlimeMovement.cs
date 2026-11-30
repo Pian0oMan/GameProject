@@ -75,10 +75,12 @@ public class SlimeMovement : MonoBehaviour
         }
 
         // Normal patrol movement
-        transform.position = Vector3.MoveTowards(transform.position, targetPosition,
+                Vector3 patrolTarget = new Vector3(targetPosition.x, transform.position.y,
+                                            transform.position.z);
+        transform.position = Vector3.MoveTowards(transform.position, patrolTarget,
                                                     speed * Time.deltaTime);
 
-        if (Vector3.Distance(transform.position, targetPosition) < 0.01f){
+        if (Mathf.Abs(transform.position.x - targetPosition.x) < 0.01f){
             movingForward = !movingForward;
             SetTarget();
         }
