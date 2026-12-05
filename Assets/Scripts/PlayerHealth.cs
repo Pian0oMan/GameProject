@@ -89,5 +89,6 @@ public class PlayerHealth : MonoBehaviour
 
     private void Die(){
         print("Player has died!");
+        UnityEngine.SceneManagement.SceneManager.LoadScene("DeathScene");
     }
 }
