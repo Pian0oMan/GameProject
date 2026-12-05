@@ -1,0 +1,82 @@
+UNITY START MENU, GAME OVER, AND CHECKPOINT SETUP
+
+IMPORTANT:
+- These scripts use Rigidbody2D.linearVelocity, matching the uploaded project.
+- Keep your existing CameraFollow, HeartsUI, ParallaxLayer, PlayerAnimation, and SlimeAnimation scripts.
+- Your PlayerHealth currently uses 10 health points (5 full hearts), with 1 point removed per hit.
+- This package does not include SlimeHealth or SlimeMovement; PlayerAttack still references those existing project scripts.
+
+1. Replace these existing scripts:
+   - PlayerHealth.cs
+   - PlayerMovement.cs
+   - PlayerAttack.cs
+
+2. Add these new scripts:
+   - GameManager.cs
+   - Checkpoint.cs
+
+3. Create the initial spawn:
+   - In the Hierarchy, create an empty GameObject.
+   - Name it InitialSpawnPoint.
+   - Place it where the player should begin.
+   - Do not tag it as Player.
+
+4. Create the menus under your Canvas:
+   Canvas
+     StartMenu
+       PlayButton
+       QuitButton
+     GameOverMenu
+       GameOverText
+       RestartButton
+       QuitButton
+
+   Set StartMenu active and GameOverMenu inactive in the Inspector.
+   GameManager also sets these states when the scene starts.
+
+5. Create a GameManager object:
+   - Create an empty GameObject named GameManager.
+   - Attach GameManager.cs.
+   - Assign StartMenu and GameOverMenu.
+   - Assign the Player Transform.
+   - Assign PlayerHealth, PlayerMovement, PlayerAttack, and the player's Rigidbody2D.
+   - Assign InitialSpawnPoint to Current Spawn Point.
+
+6. Connect Button OnClick events:
+   StartMenu / PlayButton:
+     GameManager -> StartGame()
+
+   StartMenu / QuitButton:
+     GameManager -> QuitGame()
+
+   GameOverMenu / RestartButton:
+     GameManager -> RestartAtCheckpoint()
+
+   GameOverMenu / QuitButton:
+     GameManager -> QuitGame()
+
+   To connect a button:
+     Select the button -> Button component -> On Click()
+     Press +, drag the GameManager object into the object slot,
+     then select the appropriate GameManager function.
+
+7. Create checkpoints:
+   - Create a checkpoint sprite/object in the level.
+   - Add BoxCollider2D and enable Is Trigger.
+   - Add Checkpoint.cs.
+   - Make sure the player GameObject has the tag Player.
+   - Duplicate the checkpoint wherever you want another respawn location.
+
+8. Test:
+   - Press Play: Start Menu should appear and the game should be paused.
+   - Click Play: the player can move and attack.
+   - Touch a checkpoint: it becomes the latest respawn point.
+   - Let health reach zero: Game Over Menu appears.
+   - Click Restart: player returns to the latest checkpoint with full health.
+   - Click Quit: exits a standalone build. Application.Quit does not close the Unity Editor.
+
+NOTES / LIMITATIONS:
+- The checkpoint is remembered only while the current scene/session is running.
+- Coins and upgrades are not changed by this menu/checkpoint implementation.
+- If your project uses a different input system, the existing Input.GetAxisRaw / GetMouseButtonDown controls may need separate input configuration.
+- If you have a death animation or want to delay the Game Over screen until it finishes, that can be added later.
