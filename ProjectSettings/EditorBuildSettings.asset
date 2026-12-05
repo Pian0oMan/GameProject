@@ -8,6 +8,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/level2.unity
+    guid: 1dc49584875e03d4d8fd748b63043016
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: e30804abcf66f462cb3b94a524173ba5
+  - enabled: 1
+    path: Assets/Scenes/overworld.unity
+    guid: bb938cd92f05a404b80423318ed999a5
+  - enabled: 1
+    path: Assets/Scenes/overworld_hearts.unity
+    guid: 53718d1b178b7a74ab46be52b7fec6de
+  - enabled: 1
+    path: Assets/Scenes/PlayerAnimationTest.unity
+    guid: 77b0b3916b5eb4d2bbd1ba25099463ed
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
