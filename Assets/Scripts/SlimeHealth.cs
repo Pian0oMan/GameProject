@@ -31,7 +31,7 @@ public class SlimeHealth : MonoBehaviour{
         health -= damage;
 
         // Prevent health from going below zero
-        health = Mathf.Clamp(health, 0, 3);
+        health = Mathf.Max(health, 0);
 
         print("Slime Health: " + health);
         StartCoroutine(Flash());
