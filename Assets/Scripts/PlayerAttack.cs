@@ -1,49 +1,69 @@
-
+/***************************************************************
+*file: PlayerAttack.cs
+*author: Aleksandr Andriyan and Craig Takahashi
+*class: CS 4700 – Game Development
+*assignment: Final Program
+*date last modified: 12/5/2026
+*
+*purpose: This script makes the player attack with the left mouse button.
+*It plays the slash animation and sound in front of the player, then
+*damages every enemy inside the slash's hitbox: slimes take damage and get
+*knocked back, the boss takes damage only.
+*
+****************************************************************/
 using UnityEngine;
 
 public class PlayerAttack : MonoBehaviour
 {
-    public SpriteRenderer slash;
-
-    public float attackCooldown = 0.4f;
-    private float nextAttackTime;
+    [SerializeField] private SpriteRenderer slash;
+    [SerializeField] private float attackCooldown = 0.4f;
 
     [Header("Sound")]
-    public AudioClip slashSound;
-    [Range(0f,1f)] public float slashVolume = 0.7f;
-    AudioSource audioSource;
+    [SerializeField] private AudioClip slashSound;
+    [Range(0f, 1f)] [SerializeField] private float slashVolume = 0.7f;
 
-    public Sprite[] leftSlashes;
-    public Sprite[] rightSlashes;
-    public float slashDistance = 0.55f;
-    public float slashDuation = 0.25f;
-    public Animator slashAnimator;
-    public float slashHeight = -0.55f;
+    [SerializeField] private Sprite[] leftSlashes;
+    [SerializeField] private Sprite[] rightSlashes;
+    [SerializeField] private float slashDistance = 0.55f;
+    [SerializeField] private float slashDuation = 0.25f;   // how long the slash stays visible
+    [SerializeField] private Animator slashAnimator;
+    [SerializeField] private float slashHeight = -0.55f;
 
     [Header("Damage")]
-    public int damage = 1;
+    [SerializeField] private int damage = 1;
     [Tooltip("Size of the area in front of the player that gets hit")]
-    public Vector2 hitboxSize = new Vector2(0.6f, 0.5f);
-    public Vector2 knockbackForce = new Vector2(2f, 1.5f);
-    public float knockbackTime = 0.2f;
+    [SerializeField] private Vector2 hitboxSize = new Vector2(0.6f, 0.5f);
+    [SerializeField] private Vector2 knockbackForce = new Vector2(2f, 1.5f);
+    [SerializeField] private float knockbackTime = 0.2f;
 
-    PlayerMovement playerMovement;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private float nextAttackTime;
+    private AudioSource audioSource;
+    private PlayerMovement playerMovement;
+
+    //function: Awake
+    //purpose: Unity calls this first; sets the starting values
+    private void Awake()
     {
-        playerMovement = GetComponent<PlayerMovement>();
-        slash.enabled = false;
-        audioSource = GetComponent<AudioSource>();
-        
+        nextAttackTime = 0f;
     }
 
-    // Update is called once per frame
-    void Update()
+    //function: Start
+    //purpose: finds the player's scripts and hides the slash
+    private void Start()
     {
-      
+        playerMovement = GetComponent<PlayerMovement>();
+        audioSource = GetComponent<AudioSource>();
+        slash.enabled = false;
+    }
+
+    //function: Update
+    //purpose: on left click (if the cooldown is over), shows the slash, plays
+    //the sound, and damages every enemy inside the hitbox
+    private void Update()
+    {
         if (Time.time >= nextAttackTime && Input.GetMouseButtonDown(0))
         {
-            if (playerMovement.IsFacingRight())
+            if (playerMovement.isFacingRight())
             {
                 slash.transform.localPosition = new Vector3(slashDistance, slashHeight, 0);
                 slashAnimator.Play("SlashRight", 0, 0f);
@@ -56,62 +76,65 @@ public class PlayerAttack : MonoBehaviour
             slash.enabled = true;
             audioSource.pitch = Random.Range(0.9f, 1.1f);
             audioSource.PlayOneShot(slashSound, slashVolume);
-            CancelInvoke(nameof(HideSlash));
-            Invoke(nameof(HideSlash), slashDuation);
+            CancelInvoke(nameof(hideSlash));
+            Invoke(nameof(hideSlash), slashDuation);
 
             // Damage every enemy inside a box where the slash is
-            Vector2 center = AttackCenter(playerMovement.IsFacingRight());
+            Vector2 center = attackCenter(playerMovement.isFacingRight());
             Collider2D[] hits = Physics2D.OverlapBoxAll(center, hitboxSize, 0f);
             foreach (Collider2D hit in hits)
             {
-                // NEW: the boss. It takes damage but is not knocked back. Added by Craig Takahashi
-                // (BossHealth ignores duplicate hits in the same swing.)
+                // The boss takes damage but is not knocked back
+                // (BossHealth ignores duplicate hits in the same swing)
                 BossHealth boss = hit.GetComponentInParent<BossHealth>();
                 if (boss != null)
                 {
-                    boss.TakeHit(damage);
+                    boss.takeHit(damage);
                     continue;
                 }
 
-                // Regular slimes (unchanged)
+                // Regular slimes
                 SlimeHealth slime = hit.GetComponentInParent<SlimeHealth>();
                 if (slime != null)
                 {
-                    slime.TakeHit(damage);
+                    slime.takeHit(damage);
                     SlimeMovement move = slime.GetComponent<SlimeMovement>();
                     if (move != null)
                     {
                         float dir = (slime.transform.position.x > transform.position.x) ? 1f : -1f;
-                        move.Knockback(new Vector2 (knockbackForce.x * dir, knockbackForce.y), knockbackTime);
+                        move.knockback(new Vector2(knockbackForce.x * dir, knockbackForce.y), knockbackTime);
                     }
                 }
             }
 
             print("Attack!");
             nextAttackTime = Time.time + attackCooldown;
-
         }
     }
 
-    void HideSlash()
+    //function: hideSlash
+    //purpose: hides the slash sprite (called with Invoke after slashDuation)
+    private void hideSlash()
     {
         slash.enabled = false;
     }
 
-    // Where the slash (and its hitbox) appears in the world, for facing right or left.
-    // Same math as the slash's localPosition, converted to a world position.
-    Vector2 AttackCenter(bool facingRight)
+    //function: attackCenter
+    //purpose: returns where the slash (and its hitbox) appears in the world
+    //when facing right or left; same math as the slash's localPosition
+    private Vector2 attackCenter(bool facingRight)
     {
         float x = facingRight ? slashDistance : -slashDistance;
         return transform.TransformPoint(new Vector3(x, slashHeight, 0f));
     }
 
-    // Draws both hitboxes (right and left) as red boxes in the Scene view
-    // whenever the Player is selected - also outside Play mode.
-    void OnDrawGizmosSelected()
+    //function: OnDrawGizmosSelected
+    //purpose: draws both hitboxes (right and left) as red boxes in the Scene
+    //view whenever the Player is selected, also outside Play mode
+    private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireCube(AttackCenter(true), hitboxSize);
-        Gizmos.DrawWireCube(AttackCenter(false), hitboxSize);
+        Gizmos.DrawWireCube(attackCenter(true), hitboxSize);
+        Gizmos.DrawWireCube(attackCenter(false), hitboxSize);
     }
 }

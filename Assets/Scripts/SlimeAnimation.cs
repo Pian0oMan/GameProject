@@ -1,28 +1,46 @@
+/***************************************************************
+*file: SlimeAnimation.cs
+*author: Edwin Diaz
+*class: CS 4700 – Game Development
+*assignment: Final Program
+*date last modified: 12/5/2026
+*
+*purpose: This script plays the slime's left or right animation
+*depending on which side the player is on.
+*
+****************************************************************/
 using UnityEngine;
 
 public class SlimeAnimation : MonoBehaviour
 {
-
     private SlimeMovement slimeMovement;
     private Animator anim;
+    private string currentAnim;
+    private bool facingRight;
 
-    private string currentAnim = "";
+    //function: Awake
+    //purpose: Unity calls this first; sets the starting values
+    private void Awake()
+    {
+        currentAnim = "";
+        facingRight = true;
+    }
 
-    private bool facingRight = true;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    //function: Start
+    //purpose: finds the movement script and Animator on the slime
+    private void Start()
     {
         slimeMovement = GetComponent<SlimeMovement>();
         anim = GetComponent<Animator>();
     }
 
-    // Update is called once per frame
-    void Update()
+    //function: Update
+    //purpose: plays SlimeRight or SlimeLeft every frame
+    private void Update()
     {
         string action;
 
-        if (IsFacingRight())
+        if (isFacingRight())
         {
             action = "SlimeRight";
         }
@@ -30,19 +48,22 @@ public class SlimeAnimation : MonoBehaviour
         {
             action = "SlimeLeft";
         }
-       // print(action);
-        PlayAnim(action);
+        playAnim(action);
     }
 
-    public bool IsFacingRight()
+    //function: isFacingRight
+    //purpose: returns true if the slime should face right; remembers the last
+    //direction, so it stays the same when the player is straight above/below
+    private bool isFacingRight()
     {
-        // Remember which way we're facing (stays the same when you stop)
-        if (slimeMovement.GetDirection() > 0) facingRight = true;
-        else if (slimeMovement.GetDirection() < 0) facingRight = false;
+        if (slimeMovement.getDirection() > 0) facingRight = true;
+        else if (slimeMovement.getDirection() < 0) facingRight = false;
         return facingRight;
     }
 
-    public void PlayAnim(string animName)
+    //function: playAnim
+    //purpose: plays the named animation state, only if it isn't already playing
+    private void playAnim(string animName)
     {
         if (animName == currentAnim) return;
         anim.Play(animName);

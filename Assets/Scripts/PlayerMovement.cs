@@ -1,45 +1,64 @@
-using Unity.VisualScripting;
+/***************************************************************
+*file: PlayerMovement.cs
+*author: Aleksandr Andriyan and Edwin Diaz
+*class: CS 4700 – Game Development
+*assignment: Final Program
+*date last modified: 12/5/2026
+*
+*purpose: This script moves the player: walking left/right, jumping only
+*when on the ground, fast falling with S, dashing with Left Shift, and
+*being knocked back when hit. It also plays the footstep sound while
+*walking on the ground.
+*
+****************************************************************/
 using System.Collections;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float moveSpeed = 1f;
-    public float jumpSpeed = 1.9f;
+    private const int MAX_CONTACTS = 10;
 
-    private Rigidbody2D rb;
-    private ContactPoint2D[] contacts = new ContactPoint2D[10];
-
-    private bool facingRight = true;
-    private float knockbackTimer = 0f;
-    public AudioSource footsteps;
+    [SerializeField] private float moveSpeed = 1f;
+    [SerializeField] private float jumpSpeed = 1.9f;
+    [SerializeField] private AudioSource footsteps;
 
     [Header("Dash Settings")]
-    [SerializeField] float dashSpeed = 5f;
-    [SerializeField] float dashDuration = .2f;
-    [SerializeField] float dashCooldown = 1f;
-    bool isDashing;
-    bool canDash;
+    [SerializeField] private float dashSpeed = 5f;
+    [SerializeField] private float dashDuration = .2f;
+    [SerializeField] private float dashCooldown = 1f;
 
-    Vector2 moveDirection;
+    private Rigidbody2D rb;
+    private ContactPoint2D[] contacts;
+    private bool facingRight;
+    private float knockbackTimer;
+    private bool isDashing;
+    private bool canDash;
+    private Vector2 moveDirection;
 
-    // Called by PlayerHealth when hit: launch the player and take away control briefly
-    public void Knockback(Vector2 velocity, float duration)
+    //function: Awake
+    //purpose: Unity calls this first; sets the starting values
+    private void Awake()
     {
-        rb.linearVelocity = velocity;
-        knockbackTimer = duration;
+        contacts = new ContactPoint2D[MAX_CONTACTS];
+        facingRight = true;
+        knockbackTimer = 0f;
+        isDashing = false;
+        canDash = true;
+        moveDirection = Vector2.zero;
     }
 
-    public void Start()
+    //function: Start
+    //purpose: finds the player's Rigidbody2D
+    private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        canDash = true;
     }
 
-    public void Update()
+    //function: Update
+    //purpose: reads the keyboard every frame and moves, jumps, fast falls or
+    //dashes; also starts/stops the footstep sound
+    private void Update()
     {
-
         if (isDashing)
         {
             return;
@@ -58,32 +77,45 @@ public class PlayerMovement : MonoBehaviour
 
         moveDirection = new Vector2(xAxis, 0f).normalized;
 
-        bool walking = xAxis != 0 && IsGrounded();
-        if (walking && !footsteps.isPlaying) footsteps.Play();
-        else if (!walking && !footsteps.isPlaying) footsteps.Stop();
+        // Footsteps: play while moving on the ground, stop otherwise
+        if (footsteps != null)
+        {
+            bool walking = xAxis != 0 && isGrounded();
+            if (walking && !footsteps.isPlaying) footsteps.Play();
+            else if (!walking && footsteps.isPlaying) footsteps.Stop();
+        }
 
         // Only jump when standing on the ground (no infinite jumps)
-        if (Input.GetKeyDown(KeyCode.Space) && IsGrounded())
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded())
         {
             rb.linearVelocity = new Vector2(rb.linearVelocityX, jumpSpeed);
         }
 
-        // When player presses s, they will start to fast fall is they are in the air
-        if (Input.GetKeyDown(KeyCode.S) && !IsGrounded())
+        // When the player presses S in the air, they start to fast fall
+        if (Input.GetKeyDown(KeyCode.S) && !isGrounded())
         {
             rb.linearVelocity = new Vector2(rb.linearVelocityX, -jumpSpeed);
         }
 
         if (Input.GetKeyDown(KeyCode.LeftShift) && canDash)
         {
-            StartCoroutine(Dash());
+            StartCoroutine(dash());
         }
-
     }
 
-    // Grounded = touching something whose surface is underneath us
-    // (works for floors and platforms, ignores walls and ceilings)
-    public bool IsGrounded()
+    //function: knockback
+    //purpose: called by PlayerHealth when hit; launches the player with the
+    //given velocity and takes away control for duration seconds
+    public void knockback(Vector2 velocity, float duration)
+    {
+        rb.linearVelocity = velocity;
+        knockbackTimer = duration;
+    }
+
+    //function: isGrounded
+    //purpose: returns true if the player is touching something whose surface
+    //is underneath them (works for floors and platforms, ignores walls and ceilings)
+    public bool isGrounded()
     {
         int count = rb.GetContacts(contacts);
         for (int i = 0; i < count; i++)
@@ -93,31 +125,40 @@ public class PlayerMovement : MonoBehaviour
         return false;
     }
 
-    public float GetXAxis()
+    //function: getXAxis
+    //purpose: returns the left/right input (-1, 0 or 1)
+    public float getXAxis()
     {
         return Input.GetAxisRaw("Horizontal");
     }
 
-    public float GetYVelocity()
+    //function: getYVelocity
+    //purpose: returns how fast the player is moving up (+) or down (-)
+    public float getYVelocity()
     {
         return rb.linearVelocity.y;
     }
 
-    public bool IsFacingRight()
+    //function: isFacingRight
+    //purpose: returns true if the player faces right; remembers the last
+    //direction pressed, so it stays the same when the player stops
+    public bool isFacingRight()
     {
-        // Remember which way we're facing (stays the same when you stop)
-        if (GetXAxis() > 0) facingRight = true;
-        else if (GetXAxis() < 0) facingRight = false;
+        if (getXAxis() > 0) facingRight = true;
+        else if (getXAxis() < 0) facingRight = false;
         return facingRight;
     }
 
-    private IEnumerator Dash()
+    //function: dash
+    //purpose: shoots the player sideways with no gravity for dashDuration
+    //seconds, then waits dashCooldown seconds before another dash is allowed
+    private IEnumerator dash()
     {
         canDash = false;
         isDashing = true;
 
         float originalGravityScale = rb.gravityScale;
-        rb.gravityScale =0f;
+        rb.gravityScale = 0f;
 
         rb.linearVelocity = new Vector2(moveDirection.x * dashSpeed, 0f);
         yield return new WaitForSeconds(dashDuration);
@@ -126,6 +167,5 @@ public class PlayerMovement : MonoBehaviour
 
         yield return new WaitForSeconds(dashCooldown);
         canDash = true;
-    
     }
 }

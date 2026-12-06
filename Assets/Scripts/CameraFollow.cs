@@ -1,22 +1,37 @@
+/***************************************************************
+*file: CameraFollow.cs
+*author: Pedro Mejia
+*class: CS 4700 – Game Development
+*assignment: Final Program
+*date last modified: 12/5/2026
+*
+*purpose: This script makes the camera smoothly follow the player. If a
+*LevelBounds box is assigned, the camera never shows past its edges.
+*
+****************************************************************/
 using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    public Transform target;
-    public float smoothSpeed = 5f;
-    public Vector3 offset = new Vector3(0f, 1f, -10f);
-
+    [SerializeField] private Transform target;
+    [SerializeField] private float smoothSpeed = 5f;
+    [SerializeField] private Vector3 offset = new Vector3(0f, 1f, -10f);
     [Tooltip("Optional: drag the LevelBounds box here and the camera will never show past its edges")]
-    public BoxCollider2D levelBounds;
+    [SerializeField] private BoxCollider2D levelBounds;
 
     private Camera cam;
 
-    void Start()
+    //function: Start
+    //purpose: finds the Camera component on this object
+    private void Start()
     {
         cam = GetComponent<Camera>();
     }
 
-    void LateUpdate()
+    //function: LateUpdate
+    //purpose: after everything has moved this frame, glides the camera
+    //toward the target and keeps it inside the level bounds
+    private void LateUpdate()
     {
         if (target == null) return;
 
@@ -25,14 +40,16 @@ public class CameraFollow : MonoBehaviour
 
         if (levelBounds != null)
         {
-            newPosition = ClampToBounds(newPosition);
+            newPosition = clampToBounds(newPosition);
         }
 
         transform.position = newPosition;
     }
 
-    // Keeps the camera's view inside the level bounds (stops at the edges of the world)
-    Vector3 ClampToBounds(Vector3 position)
+    //function: clampToBounds
+    //purpose: keeps the camera's view inside the level bounds (stops at the
+    //edges of the world); centers on the level if the view is bigger than it
+    private Vector3 clampToBounds(Vector3 position)
     {
         Bounds b = levelBounds.bounds;
 
@@ -40,7 +57,6 @@ public class CameraFollow : MonoBehaviour
         float halfHeight = cam.orthographicSize;
         float halfWidth = halfHeight * cam.aspect;
 
-        // If the view is bigger than the level in a direction, just center on the level
         if (halfWidth * 2f >= b.size.x)
             position.x = b.center.x;
         else

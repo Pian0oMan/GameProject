@@ -29,6 +29,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/level2_new.unity
     guid: bbe68cffb7334ba4da1fc240abded9e0
+  - enabled: 1
+    path: Assets/Scenes/BossRoom.unity
+    guid: 42e7a79f133206342a5807b312e6331f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

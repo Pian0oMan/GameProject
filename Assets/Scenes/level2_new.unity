@@ -2733,7 +2733,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9eab66f08483fee4abf1cea40bc1e814, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeartsUI
-  playerhealth: {fileID: 1515462423}
+  playerHealth: {fileID: 1515462423}
   hearts:
   - {fileID: 576144955}
   - {fileID: 34993396}
@@ -4015,7 +4015,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d91eb9808a9c64a1cb428c6afdc1cdb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoToNextLevel
-  nextLevelSceneName: MainMenu
+  nextLevelSceneName: BossRoom
 --- !u!61 &1327968613657812027
 BoxCollider2D:
   m_ObjectHideFlags: 0
