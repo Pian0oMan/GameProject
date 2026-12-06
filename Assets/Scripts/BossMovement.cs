@@ -107,8 +107,8 @@ public class BossMovement : MonoBehaviour {
     // NOTE: If you get an obsolete warning, swap rb.velocity for rb.linearVelocity here only.
     private Vector2 Velocity
     {
-        get { return rb.velocity; }
-        set { rb.velocity = value; }
+        get { return rb.linearVelocity; }
+        set { rb.linearVelocity = value; }
     }
 
     private void Awake()
