@@ -59,11 +59,21 @@ public class PlayerAttack : MonoBehaviour
             CancelInvoke(nameof(HideSlash));
             Invoke(nameof(HideSlash), slashDuation);
 
-            // Damage every slime inside a box where the slash is
+            // Damage every enemy inside a box where the slash is
             Vector2 center = AttackCenter(playerMovement.IsFacingRight());
             Collider2D[] hits = Physics2D.OverlapBoxAll(center, hitboxSize, 0f);
             foreach (Collider2D hit in hits)
             {
+                // NEW: the boss. It takes damage but is not knocked back. Added by Craig Takahashi
+                // (BossHealth ignores duplicate hits in the same swing.)
+                BossHealth boss = hit.GetComponentInParent<BossHealth>();
+                if (boss != null)
+                {
+                    boss.TakeHit(damage);
+                    continue;
+                }
+
+                // Regular slimes (unchanged)
                 SlimeHealth slime = hit.GetComponentInParent<SlimeHealth>();
                 if (slime != null)
                 {
