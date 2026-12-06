@@ -20,6 +20,8 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float moveSpeed = 1f;
     [SerializeField] private float jumpSpeed = 1.9f;
+    [Tooltip("Untick to start the level facing left")]
+    [SerializeField] private bool startFacingRight = true;
     [SerializeField] private AudioSource footsteps;
 
     [Header("Dash Settings")]
@@ -40,7 +42,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         contacts = new ContactPoint2D[MAX_CONTACTS];
-        facingRight = true;
+        facingRight = startFacingRight;
         knockbackTimer = 0f;
         isDashing = false;
         canDash = true;

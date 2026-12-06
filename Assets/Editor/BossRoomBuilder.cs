@@ -34,6 +34,8 @@ public static class BossRoomBuilder
     private const float FLOOR_TOP = -1.6f;         // y of the surface you stand on
     private const float LEDGE_HEIGHT = 1.1f;       // easy to jump onto (jump is ~1.43), but too low to jump over a shockwave underneath
     private const float LEFT_WALL_DROP = 0.6f;     // mirrored wall goes a bit lower so it meets the floor art
+    private const float PLAYER_START_X = 3.41f;    // right side; the player starts facing left
+    private const float BOSS_START_X = -1.2f;      // left of centre, facing the player
     private const float BOSS_SCENE_DELAY = 3f;
     private const float BOSS_WAKE_UP_RANGE = 8f;
 
@@ -113,18 +115,23 @@ public static class BossRoomBuilder
             if (b != null) { b.offset = Vector2.zero; b.size = new Vector2(ROOM_WIDTH, SCREEN_HEIGHT); }
         }
 
-        // 4. Player on the left, camera next to them
+        // 4. Player on the right, facing left toward the boss; camera next to them
         PlayerMovement player = Object.FindObjectsByType<PlayerMovement>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
         if (player != null)
-            player.transform.position = new Vector3(-2.2f, FLOOR_TOP + 0.4f, 0f);
+        {
+            player.transform.position = new Vector3(PLAYER_START_X, FLOOR_TOP + 0.4f, 0f);
+            SerializedObject playerSo = new SerializedObject(player);
+            playerSo.FindProperty("startFacingRight").boolValue = false;
+            playerSo.ApplyModifiedPropertiesWithoutUndo();
+        }
 
         CameraFollow cam = Object.FindObjectsByType<CameraFollow>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
         if (cam != null)
-            cam.transform.position = new Vector3(-0.78f, roomCenterY, cam.transform.position.z);
+            cam.transform.position = new Vector3(0.78f, roomCenterY, cam.transform.position.z);
 
-        // 5. The boss, right of centre (clear of the right ledge)
+        // 5. The boss, left of centre (clear of the left ledge)
         GameObject boss = (GameObject)PrefabUtility.InstantiatePrefab(bossPrefab, scene);
-        boss.transform.position = new Vector3(1.2f, FLOOR_TOP + 0.05f, 0f);
+        boss.transform.position = new Vector3(BOSS_START_X, FLOOR_TOP + 0.05f, 0f);
         SerializedObject bossMovement = new SerializedObject(boss.GetComponent<BossMovement>());
         bossMovement.FindProperty("player").objectReferenceValue = player != null ? player.transform : null;
         bossMovement.ApplyModifiedPropertiesWithoutUndo();
