@@ -7,6 +7,10 @@
  * When hit, the player is knocked back away from the enemy and
  * flashes white during a short invincibility window.
  *
+ * CHANGE: HitByEnemy now takes an optional damage amount so the boss can
+ * hit harder than a slime. Existing calls like HitByEnemy(position)
+ * still work and deal 1 damage.
+ *
  * **************************************/
 using System.Collections;
 using UnityEngine;
@@ -38,13 +42,13 @@ public class PlayerHealth : MonoBehaviour
     }
 
     // enemyPosition = where the hit came from, so we know which way to get knocked
-    public void HitByEnemy(Vector2 enemyPosition){
+    // damage        = how much health to remove (1 = half a heart). Defaults to 1.
+    public void HitByEnemy(Vector2 enemyPosition, int damage = 1){
         // Ignore hits during invincibility frames (or if already dead)
         if (invincible || currentHealth <= 0)
             return;
 
-        // Remove half a heart
-        currentHealth -= 1;
+        currentHealth -= damage;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         print("Player Health: " + currentHealth);
 
