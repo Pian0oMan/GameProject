@@ -104,7 +104,6 @@ public class BossAttack : MonoBehaviour
         activated = true;
     }
 
-    /
     // AI loop
    
     private IEnumerator Brain() {
